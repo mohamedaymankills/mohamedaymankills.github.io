@@ -751,7 +751,16 @@
         desc: "Dropping the last reference to a coresight_device can trigger a kernel panic on PREEMPT_RT builds due to a scheduling while atomic violation. When the CPU enters an idle state, coresight_cpu_pm_notify() is invoked with local interrupts disabled (atomic context). This function eventually calls coresight_put_percpu_source_ref(), which drops the device reference via put_device(). If this is the last reference, it triggers the release chain:",
         link: "https://lore.kernel.org/linux-arm-kernel/20260712210446.14290-1-mohamedaymanworkspace@gmail.com/T/#u",
         merged: false
-      }        
+      },
+      {
+        id: "c33",
+        org: "RTEMS",
+        title: "Fix_Issue_1828: Respect forever flag on failed login",
+        date: "July 2026",
+        desc: "The shell main loop used a single result variable both to record whether the previous login/command attempt succeeded and to decide whether the loop should continue. When the login function failed after repeated incorrect passwords, result became false, and the loop condition then exited the shell regardless of the forever flag being set. Track login failures separately with a new login_failed flag, and use it alongside result in the loop condition so that a failed login correctly falls through to a new login attempt when forever is set, matching the documented behavior of that flag. Other exit paths EOF, explicit logout and exit are unaffected.",
+        link: "https://gitlab.rtems.org/rtems/rtos/rtems/-/merge_requests/1355",
+        merged: false
+      }       
     ];
 
     // ── Determine which IDs are "new" (most recent entries in the array) ──
