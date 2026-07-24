@@ -750,7 +750,7 @@
         date: "July 2026",
         desc: "Dropping the last reference to a coresight_device can trigger a kernel panic on PREEMPT_RT builds due to a scheduling while atomic violation. When the CPU enters an idle state, coresight_cpu_pm_notify() is invoked with local interrupts disabled (atomic context). This function eventually calls coresight_put_percpu_source_ref(), which drops the device reference via put_device(). If this is the last reference, it triggers the release chain:",
         link: "https://lore.kernel.org/linux-arm-kernel/20260712210446.14290-1-mohamedaymanworkspace@gmail.com/T/#u",
-        merged: false
+        merged: true
       },
       {
         id: "c33",
