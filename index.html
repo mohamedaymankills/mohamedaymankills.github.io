@@ -759,7 +759,7 @@
         date: "July 2026",
         desc: "The shell main loop used a single result variable both to record whether the previous login/command attempt succeeded and to decide whether the loop should continue. When the login function failed after repeated incorrect passwords, result became false, and the loop condition then exited the shell regardless of the forever flag being set. Track login failures separately with a new login_failed flag, and use it alongside result in the loop condition so that a failed login correctly falls through to a new login attempt when forever is set, matching the documented behavior of that flag. Other exit paths EOF, explicit logout and exit are unaffected.",
         link: "https://gitlab.rtems.org/rtems/rtos/rtems/-/merge_requests/1355",
-        merged: false
+        merged: true
       }       
     ];
 
